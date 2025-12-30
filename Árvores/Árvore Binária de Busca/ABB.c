@@ -70,7 +70,7 @@ int insere_ArvBin(ArvBin* raiz, int valor)
 
     struct NO* novo;
     novo = (struct NO*) malloc(sizeof(struct NO));
-    if(novo = NULL)
+    if(novo == NULL)
         return 0;
 
     novo->info = valor;

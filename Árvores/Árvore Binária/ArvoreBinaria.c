@@ -67,12 +67,15 @@ int insere_ArvBin(ArvBin* raiz, int valor)
 
     if(*raiz == NULL)
         *raiz = novo;
-    else{
+    else
+    {
         struct NO* atual = *raiz;
         struct NO* ant = NULL;
-        while(atual != NULL){
+        while(atual != NULL)
+        {
             ant = atual;
-            if(valor == atual->info){
+            if(valor == atual->info)
+            {
                 free(novo);
                 return 0;
             }
@@ -109,9 +112,9 @@ int estaVazia_ArvBin(ArvBin *raiz)
  */
 int totalNO_ArvBin(ArvBin *raiz)
 {
-    if (raiz == NULL)
+    if(raiz == NULL)
         return 0;
-    if (*raiz == NULL)
+    if(*raiz == NULL)
         return 0;
     int alt_esq = totalNO_ArvBin(&((*raiz)->esq));
     int alt_dir = totalNO_ArvBin(&((*raiz)->dir));
@@ -124,13 +127,13 @@ int totalNO_ArvBin(ArvBin *raiz)
  */
 int altura_ArvBin(ArvBin *raiz)
 {
-    if (raiz == NULL)
+    if(raiz == NULL)
         return 0;
-    if (*raiz == NULL)
+    if(*raiz == NULL)
         return 0;
     int alt_esq = altura_ArvBin(&((*raiz)->esq));
     int alt_dir = altura_ArvBin(&((*raiz)->dir));
-    if (alt_esq > alt_dir)
+    if(alt_esq > alt_dir)
         return (alt_esq + 1);
     else
         return(alt_dir + 1);
@@ -143,7 +146,8 @@ void preOrdem_ArvBin(ArvBin *raiz)
 {
     if(raiz == NULL)
         return;
-    if(*raiz != NULL){
+    if(*raiz != NULL)
+    {
         printf("%d\n",(*raiz)->info);
         preOrdem_ArvBin(&((*raiz)->esq));
         preOrdem_ArvBin(&((*raiz)->dir));
@@ -158,7 +162,8 @@ void emOrdem_ArvBin(ArvBin *raiz)
 {
     if(raiz == NULL)
         return;
-    if(*raiz != NULL){
+    if(*raiz != NULL)
+    {
         emOrdem_ArvBin(&((*raiz)->esq));
         printf("%d\n",(*raiz)->info);
         emOrdem_ArvBin(&((*raiz)->dir));
@@ -173,7 +178,8 @@ void posOrdem_ArvBin(ArvBin *raiz)
 {
     if(raiz == NULL)
         return;
-    if(*raiz != NULL){
+    if(*raiz != NULL)
+    {
         posOrdem_ArvBin(&((*raiz)->esq));
         posOrdem_ArvBin(&((*raiz)->dir));
         printf("%d\n",(*raiz)->info);
